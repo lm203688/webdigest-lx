@@ -2,6 +2,9 @@
 const api = (typeof browser !== 'undefined') ? browser : chrome;
 const CAPTION = 'AI summary, informational only, may contain errors. Verify against the original page.';
 let last = null;
+// Cached Pro flag: export is a Pro feature, so the export row must follow the same
+// gate as the Pro status line (real license check, not a demo unlock).
+let isProNow = false;
 
 async function getActiveTab() {
   const tabs = await api.tabs.query({ active: true, currentWindow: true });
@@ -29,12 +32,17 @@ function render(r) {
   out.innerHTML = html;
   last = r;
   $('export').style.display = 'none';
-  if (r && r.ok && !r.mocked) $('export').style.display = 'block';
+  $('export-hint').style.display = 'none';
+  if (r && r.ok && !r.mocked) {
+    if (isProNow) $('export').style.display = 'block';
+    else $('export-hint').style.display = 'block';
+  }
 }
 
 async function refresh() {
   const pro = await api.runtime.sendMessage({ type: 'getPro' });
   const daily = await api.runtime.sendMessage({ type: 'getDaily' });
+  isProNow = Boolean(pro && pro.isPro);
   $('plan').textContent = pro.isPro ? 'Pro' : 'Free';
   $('daily').textContent = pro.isPro ? 'Unlimited digests (Pro).' : 'Free digests left today: ' + Math.max(0, (daily.limit || 5) - (daily.count || 0)) + ' of ' + (daily.limit || 5) + '.';
   const histCard = $('hist-card');
@@ -88,10 +96,17 @@ function download(name, text) {
 }
 
 $('btn-summary').addEventListener('click', summarize);
-$('btn-md').addEventListener('click', () => { if (last) download('webdigest-' + (last.title || 'page').replace(/[^\w-]+/g, '-').slice(0, 40) + '.md', buildMd()); });
-$('btn-txt').addEventListener('click', () => { if (last) download('webdigest-' + (last.title || 'page').replace(/[^\w-]+/g, '-').slice(0, 40) + '.txt', buildTxt()); });
+// Export is a Pro feature. These buttons are hidden for Free users by render(), but keep a
+// guard as defense in depth: a Free user clicking export is sent to the upgrade checkout.
+const requirePro = () => {
+  if (isProNow) return true;
+  api.runtime.sendMessage({ type: 'openCheckout' });
+  return false;
+};
+$('btn-md').addEventListener('click', () => { if (last && requirePro()) download('webdigest-' + (last.title || 'page').replace(/[^\w-]+/g, '-').slice(0, 40) + '.md', buildMd()); });
+$('btn-txt').addEventListener('click', () => { if (last && requirePro()) download('webdigest-' + (last.title || 'page').replace(/[^\w-]+/g, '-').slice(0, 40) + '.txt', buildTxt()); });
 $('btn-copy').addEventListener('click', async () => {
-  if (!last) return;
+  if (!last || !requirePro()) return;
   try { await navigator.clipboard.writeText(buildTxt()); $('export').insertAdjacentHTML('beforeend', '<span class="muted" style="margin-left:6px">Copied.</span>'); }
   catch (e) { $('export').insertAdjacentHTML('beforeend', '<span class="muted" style="margin-left:6px;color:#b91c1c">Copy failed.</span>'); }
 });
