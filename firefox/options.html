@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>WebDigest Settings</title>
+  <style>
+    body { font: 14px/1.6 system-ui, "Segoe UI", Arial, sans-serif; margin: 0; padding: 24px; background: #f9fafb; color: #111827; max-width: 580px; }
+    h1 { font-size: 18px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin: 12px 0; }
+    label { display: block; font-weight: 600; margin: 8px 0 4px; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+    button { padding: 8px 16px; border: 1px solid #d97706; border-radius: 6px; background: #d97706; color: #fff; cursor: pointer; }
+    .muted { color: #6b7280; font-size: 12px; }
+    .ok { color: #15803d; }
+    .err { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>WebDigest Settings</h1>
+  <div class="card">
+    <label>Gemini API key (bring your own key)</label>
+    <input id="key" type="password" placeholder="AIza..." autocomplete="off" />
+    <p class="muted">Stored only in this browser's local extension storage. It is never uploaded to us and is sent only to Google Gemini for the digests you generate.</p>
+    <div style="margin-top:10px"><button id="save">Save key</button></div>
+    <p id="status" class="muted"></p>
+  </div>
+  <div class="card" id="pro-card">
+    <h2 style="font-size:15px;margin:0 0 6px">Pro license</h2>
+    <p class="muted">WebDigest Pro is a one-time purchase ($9.99). After checkout, paste the license code you receive and activate it.</p>
+    <button id="buy">Buy WebDigest Pro ($9.99 once)</button>
+    <label for="license">License code</label>
+    <input id="license" type="text" placeholder="wd-xxxxxxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+    <div style="margin-top:10px"><button id="activate">Activate</button></div>
+    <p id="license-status" class="muted"></p>
+  </div>
+  <div class="card">
+    <h2 style="font-size:15px;margin:0 0 6px">Privacy</h2>
+    <p class="muted">WebDigest is local-first: the text of the current page is read in your browser and, for AI features, sent directly to the provider you configure. We are not in the middle, we do not proxy, resell or store your AI requests, and your key never leaves your device. No account, no telemetry, no ads. We do not run servers for your data and we do not store it.</p>
+    <p class="muted">The extension needs network access to reach the AI provider and our license service. The license code you enter is sent to our license service (snapmark-license.463102527.workers.dev/verify) to verify it for real; payments are handled by our payment provider (Paddle) under its own terms. If no AI key is set, WebDigest shows a demo digest and sends nothing anywhere.</p>
+  </div>
+  <div class="card">
+    <h2 style="font-size:15px;margin:0 0 6px">Scope</h2>
+    <p class="muted">WebDigest summaries are AI-generated, informational only, and may contain errors. They do not replace reading the original page. WebDigest does not read pages aloud, does not translate, does not manage bookmarks, does not download or transcribe video, and only uses transcripts the page itself provides.</p>
+  </div>
+  <div class="card">
+    <p class="muted"><a href="privacy-policy.html">Privacy policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="refund.html">Refund policy</a></p>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
