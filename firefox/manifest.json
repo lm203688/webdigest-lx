@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "WebDigest - AI Page Summarizer",
+  "version": "1.0.0",
+  "description": "One-click AI summary of the current page: a digest, 5-7 key points and action items. Bring your own Gemini key. Local, no account.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "WebDigest: summarize this page",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://snapmark-license.463102527.workers.dev/*"
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "webdigest@webdigest.io",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "Website content"
+        ]
+      }
+    }
+  }
+}
