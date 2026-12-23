@@ -47,4 +47,4 @@ WebDigest summaries are AI-generated, informational only, and may contain errors
 
 ## Placeholder note
 
-`BUYOUT_LINK` in `background.js` uses a **placeholder priceId** (`pri_B19_TBD_WEBDIGEST`). After the Paddle product is created (user/Chief action), replace it with the real priceId and rebuild. The license code path is live and verifies against `/verify` for real.
+`BUYOUT_LINK` in `background.js` uses the wired Paddle priceId (`pri_01mag3mgr827v366ntdst3r2w1`). After the Paddle product is created (user/Chief action), replace it with the real priceId and rebuild. The license code path is live and verifies against `/verify` for real.
