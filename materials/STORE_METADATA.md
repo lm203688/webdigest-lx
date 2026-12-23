@@ -47,4 +47,4 @@ The extension verifies a license code against our license service endpoint (POST
 
 ## Placeholder note
 
-`BUYOUT_LINK` uses the **placeholder priceId** `pri_B19_TBD_WEBDIGEST` until the Paddle product is created (user/Chief action). The license code path is live.
+`BUYOUT_LINK` uses the wired Paddle priceId `pri_01mag3mgr827v366ntdst3r2w1` until the Paddle product is created (user/Chief action). The license code path is live.
