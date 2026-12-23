@@ -7,7 +7,7 @@ const api = (typeof browser !== 'undefined') ? browser : chrome;
 
 const VERIFY_ENDPOINT = 'https://snapmark-license.463102527.workers.dev/verify';
 // PLACEHOLDER: wire the real Paddle priceId after the product is created (user/Chief action).
-const BUYOUT_LINK = 'https://snapmark-t3-checkout.pages.dev/?priceId=pri_B19_TBD_WEBDIGEST&product=webdigest';
+const BUYOUT_LINK = 'https://snapmark-t3-checkout.pages.dev/?priceId=pri_01mag3mgr827v366ntdst3r2w1&product=webdigest';
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
 const FREE_DAILY = 5;
 const MAX_CHARS = 12000;
